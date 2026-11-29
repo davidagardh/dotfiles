@@ -13,7 +13,7 @@ RUN dnf -y install --setopt=install_weak_deps=False \
         golang cargo rust \
         ansible-core helm python3-openstackclient \
         podman podman-compose buildah fuse-overlayfs crun shadow-utils \
-        wireguard-tools \
+        wireguard-tools openconnect \
  && dnf clean all
 
 RUN fetch_oc() { \
