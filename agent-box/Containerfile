@@ -22,7 +22,8 @@ RUN set -eu; \
 	rm -rf /tmp/* /tmp/.[!.]* /tmp/..?* /var/tmp/build-home
 
 ENV T3CODE_NO_BROWSER=true \
-    T3CODE_TELEMETRY_ENABLED=true
+    T3CODE_TELEMETRY_ENABLED=false \
+	DO_NOT_TRACK=1
 
 USER 1000:1000
 WORKDIR /home/agent
