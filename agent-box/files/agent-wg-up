@@ -1,10 +1,10 @@
 #!/bin/bash
 # Bring up wg0 in the current network namespace: an agent environment's pod.
 #
-# Run once per pod start by the pod's Quadlet (ExecStartPost), as root with
-# NET_ADMIN only, in a throwaway container that joins the pod. The agent
-# container never gets NET_ADMIN or the private key, so agents can't change
-# the tunnel, the routes or the environment's VPN identity.
+# Run once per pod start by the agent-<name>-wg one-shot Quadlet container, as
+# root with NET_ADMIN only, in a throwaway container that joins the pod. The
+# agent container never gets NET_ADMIN or the private key, so agents can't
+# change the tunnel, the routes or the environment's VPN identity.
 #
 # Settings come from the environment:
 #   WG_ADDRESS          this environment's VPN address with prefix, e.g. 10.8.0.21/24

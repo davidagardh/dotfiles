@@ -11,6 +11,10 @@
 [Unit]
 Description=Agent environment {{ .name }}: T3 Code server
 StartLimitIntervalSec=0
+# Never run the agent without the VPN. BindsTo also stops it if the wg unit
+# ever goes away.
+BindsTo=agent-{{ .name }}-wg.service
+After=agent-{{ .name }}-wg.service
 
 [Container]
 ContainerName=agent-{{ .name }}

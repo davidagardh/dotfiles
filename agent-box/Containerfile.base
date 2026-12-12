@@ -47,7 +47,7 @@ RUN sed -e 's|^#mount_program|mount_program|g' \
         -e 's|^mountopt[[:space:]]*=.*$|mountopt = "nodev,fsync=0"|g' \
         /usr/share/containers/storage.conf > /etc/containers/storage.conf
 
-# Script run by init container to start wg0.
+# Script run by the one-shot agent-<name>-wg container to start wg0.
 # NET_ADMIN needed for container running this.
 COPY --chmod=0755 files/agent-wg-up /usr/local/bin/agent-wg-up
 
