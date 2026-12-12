@@ -20,8 +20,13 @@ Pod=agent-dsek.pod
 User=0
 AddCapability=NET_ADMIN
 AddDevice=/dev/net/tun
+# SELinux otherwise denies opening /dev/net/tun (openconnect gets EACCES).
+# This sidecar is trusted root; the agent container still has no NET_ADMIN.
+SecurityLabelDisable=true
 Secret=agent-dsek-lu-password,target=lu-password
-Exec=/bin/sh -c "exec openconnect --protocol=fortinet --non-inter --passwd-on-stdin --user=da1677ag-s --script=/usr/local/bin/vpnc-script-split --base-mtu=1500 --reconnect-timeout=300 vpn.lu.se < /run/secrets/lu-password"
+# The container has no /dev/vhost-net; queue length <16 keeps openconnect on
+# the normal tun path instead of logging a vhost-net error.
+Exec=/bin/sh -c "exec openconnect --protocol=fortinet --non-inter --passwd-on-stdin --user=da1677ag-s --script=/usr/local/bin/vpnc-script-split --base-mtu=1500 --queue-len=15 --reconnect-timeout=300 vpn.lu.se < /run/secrets/lu-password"
 
 [Service]
 # The Forti session expires; openconnect exits and gets a fresh login.
