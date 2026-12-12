@@ -1,0 +1,30 @@
+# FortiClient VPN for agent-dsek only. The agent container deliberately has no
+# NET_ADMIN, so this sidecar joins the pod and owns tun0. agent-dsek does not
+# depend on this unit; stop it when you do not want the LU routes.
+#
+# Create the password secret once:
+#   podman secret create agent-dsek-lu-password -
+#
+# Only 130.235.0.0/16 and 194.47.240.0/20 go through tun0; the pod's default
+# route and wg0's routes are untouched. The image's vpnc post-connect hook
+# clamps tun0 to 1420; pasta's 65520 would otherwise be inherited.
+[Unit]
+Description=Agent environment dsek: LU VPN
+# Keep retrying if the password or session needs attention.
+StartLimitIntervalSec=0
+
+[Container]
+ContainerName=agent-dsek-lu-vpn
+Image=quay.io/davidagardh/agent-box:latest
+Pod=agent-dsek.pod
+User=0
+AddCapability=NET_ADMIN
+AddDevice=/dev/net/tun
+Secret=agent-dsek-lu-password,target=lu-password
+Exec=/bin/sh -c "exec openconnect --protocol=fortinet --non-inter --passwd-on-stdin --user=da1677ag-s --script=/usr/local/bin/vpnc-script-split --base-mtu=1500 --reconnect-timeout=300 vpn.lu.se < /run/secrets/lu-password"
+
+[Service]
+# The Forti session expires; openconnect exits and gets a fresh login.
+Restart=always
+RestartSec=30
+TimeoutStartSec=300

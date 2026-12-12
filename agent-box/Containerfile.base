@@ -51,6 +51,12 @@ RUN sed -e 's|^#mount_program|mount_program|g' \
 # NET_ADMIN needed for container running this.
 COPY --chmod=0755 files/agent-wg-up /usr/local/bin/agent-wg-up
 
+# Clamp openconnect's tun0 MTU when running on pasta.
+COPY --chmod=0644 files/vpnc-post-connect-10-mtu /etc/vpnc/post-connect.d/10-mtu
+
+# Route only the LU networks through the Forti tunnel.
+COPY --chmod=0755 files/vpnc-script-split /usr/local/bin/vpnc-script-split
+
 # The container user. The pod maps your host user onto uid 1000, so files
 # written to bind mounts stay owned by you. The subordinate ID ranges let
 # nested podman work inside the outer user namespace.

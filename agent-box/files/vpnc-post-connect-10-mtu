@@ -1,0 +1,4 @@
+# Sourced by /etc/vpnc/vpnc-script after the tunnel is configured.
+# pasta advertises MTU 65520; without this the vpnc-script gives tun0 a
+# similarly huge MTU. 1420 is what the WireGuard sidecar uses.
+ip link set dev "$TUNDEV" mtu 1420

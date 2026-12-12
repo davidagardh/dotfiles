@@ -1,0 +1,13 @@
+#!/bin/sh
+# Route only the LU networks through the Forti tunnel. The server sends no
+# split routes, so the stock vpnc-script would make tun0 the pod's default IPv4
+# route. Used by agent-dsek-lu-vpn via --script.
+export CISCO_SPLIT_INC=2
+export CISCO_SPLIT_INC_0_ADDR=130.235.0.0
+export CISCO_SPLIT_INC_0_MASK=255.255.0.0
+export CISCO_SPLIT_INC_0_MASKLEN=16
+export CISCO_SPLIT_INC_1_ADDR=194.47.240.0
+export CISCO_SPLIT_INC_1_MASK=255.255.240.0
+export CISCO_SPLIT_INC_1_MASKLEN=20
+
+exec /etc/vpnc/vpnc-script
