@@ -30,6 +30,7 @@
       - chromium
       - clang
       - compat-lua
+      - dnsutils
       - fd-find
       - fish
       - fzf
@@ -41,6 +42,7 @@
       - gnupg2-scdaemon
       - go
       - gtk3-devel
+      - helm
       - host-spawn
       - htop
       - java-latest-openjdk-devel
