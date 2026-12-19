@@ -7,7 +7,7 @@ RUN dnf -y install --setopt=install_weak_deps=False \
         fish gnupg2 gzip iproute iputils less nmap-ncat patch procps-ng rsync \
         tar tmux tree unzip which xz zip \
         git git-lfs gh glab openssh-clients \
-        ripgrep fd-find jq yq just shellcheck neovim \
+        ripgrep fd-find jq yq just shellcheck neovim poppler-utils \
         gcc gcc-c++ make python3 python3-pip \
         nodejs npm \
         golang cargo rust \
