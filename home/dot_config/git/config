@@ -28,6 +28,8 @@
 	gpgsign = true
 [gpg]
 	format = ssh
+[gpg "ssh"]
+	allowedSignersFile = /var/home/david/.ssh/allowed_signers
 [fetch]
 	prune = true
 [diff]
