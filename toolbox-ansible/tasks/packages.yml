@@ -61,7 +61,7 @@
       - pdftk-java
       - pinentry-curses
       - pkgconf-pkg-config
-      - pnpm
+      - pnpm12
       - podman-compose
       - poppler-utils
       - python3-pip
@@ -74,6 +74,7 @@
       - tldr
       - tmux
       - wl-clipboard
+      - yq
       - yt-dlp
       - zoxide
       - zsh
